@@ -127,7 +127,13 @@ dialog #close {display:grid}
 #command-form {display:flex;align-items:center;gap:9px;position:sticky;bottom:0;background:var(--terminal);box-shadow:0 21px var(--terminal),0 -6px var(--terminal)}
 #screen {scroll-padding-bottom:60px}
 #command {min-width:0;flex:1;outline:none;caret-color:var(--lime);border-radius:0}
-#command-form:has(input:placeholder-shown:not(:focus)) label::after {content:"";width:.56em;height:1.2em;background:var(--lime);position:absolute;top:50%;transform:translateY(-50%);margin-left:9px}
+@keyframes cursor-blink {50% {opacity:0}}
+#command:placeholder-shown {caret-color:transparent}
+#command-form:has(input:placeholder-shown) label::after {
+  content:"";width:.56em;height:1.2em;background:var(--lime);position:absolute;top:50%;
+  transform:translateY(-50%);margin-left:9px;pointer-events:none;
+  animation:cursor-blink 1.1s step-end infinite
+}
 #command:focus-visible {box-shadow:0 1px #788856}
 #command-form label {flex:none}
 #console {background:none;color:inherit;padding:0;border:0;width:min(1320px,94vw);max-width:none;max-height:96dvh;overflow:visible}
