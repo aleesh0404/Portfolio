@@ -46,4 +46,4 @@ Set **Settings → Pages → Source** to **GitHub Actions** if recreating this r
 - Replace `Alish-Basnet-CV.pdf` when updating the downloadable CV.
 - Keep links to local resources relative so they resolve under `/Portfolio/`.
 - Only public content belongs in `assets/`. The build copies that directory and the site entry files.
-- Fonts are self-hosted with their licenses in `assets/fonts/`. See [artwork notes](docs/artwork.md) for the illustration prompt.
+- Fonts are self-hosted with their licenses in `assets/fonts/`.

@@ -66,4 +66,3 @@ function updateTime() {
 }
 updateTime();
 setInterval(updateTime, 15000);
-document.querySelector('#year').textContent = new Date().getFullYear();

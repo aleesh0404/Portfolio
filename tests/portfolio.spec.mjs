@@ -29,6 +29,17 @@ test('assets, section links and CV work under the Pages project path', async ({p
   expect((await request.get('package.json')).status()).toBe(404);
 });
 
+test('original lime and charcoal palette is consistent across sections', async ({page}) => {
+  const lime = 'rgb(202, 255, 54)';
+  const ink = 'rgb(7, 9, 8)';
+  await expect(page.locator('body')).toHaveCSS('background-color', ink);
+  await expect(page.locator('h1 span')).toHaveCSS('color', lime);
+  await expect(page.locator('.primary')).toHaveCSS('background-color', lime);
+  await expect(page.locator('#contact')).toHaveCSS('background-color', lime);
+  await expect(page.locator('#email')).toHaveCSS('color', ink);
+  await expect(page.locator('#screen b').first()).toHaveCSS('color', lime);
+});
+
 test('mobile navigation, details and quick commands', async ({page}) => {
   for (const width of [320, 375, 390, 768, 900, 1024, 1440]) {
     await page.setViewportSize({width, height: 840});
@@ -106,4 +117,14 @@ test('page and expanded terminal pass automated WCAG checks', async ({page}) => 
       .withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
     expect(violations.map(v => [v.id, v.nodes.map(n => [n.target,n.failureSummary])])).toEqual([]);
   }
+});
+
+test('hero envelope opens Gmail compose addressed to Alish', async ({page, context}) => {
+  await context.route('https://mail.google.com/**', route => route.fulfill({body: ''}));
+  const popup = context.waitForEvent('page');
+  await page.getByRole('link', {name: 'Email Alish in Gmail'}).click();
+  const url = new URL((await popup).url());
+  expect(url.origin).toBe('https://mail.google.com');
+  expect(url.searchParams.get('view')).toBe('cm');
+  expect(url.searchParams.get('to')).toBe('aleeshbasnet@gmail.com');
 });
