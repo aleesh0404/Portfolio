@@ -127,7 +127,8 @@ dialog #close {display:grid}
 #screen em,.path {color:var(--lilac);font-style:normal;font-weight:600}
 #output a {text-decoration:underline;text-underline-offset:3px;color:#96cef9}
 #screen .error {color:#ffadbb}
-#command-form {display:flex;align-items:center;gap:9px;position:relative}
+#command-form {display:flex;align-items:center;gap:9px;position:sticky;bottom:0;background:#0d0d19;box-shadow:0 21px #0d0d19,0 -6px #0d0d19}
+#screen {scroll-padding-bottom:60px}
 #command {min-width:0;flex:1;outline:none;caret-color:var(--lilac);border-radius:0}
 #command-form:has(input:placeholder-shown:not(:focus)) label::after {content:"";width:.56em;height:1.2em;background:var(--lilac);position:absolute;top:50%;transform:translateY(-50%);margin-left:9px}
 #command:focus-visible {box-shadow:0 1px #584b76}

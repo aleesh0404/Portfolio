@@ -44,6 +44,8 @@ test('mobile navigation, details and quick commands', async ({page}) => {
   await page.locator('.launch').click();
   await page.locator('#suggestions button').getByText('contact').click();
   await expect(page.locator('#output a[href^="mailto"]')).toBeVisible();
+  await page.locator('#suggestions button').getByText('all', {exact: true}).click();
+  await expect(page.locator('#command')).toBeInViewport({ ratio: 1 });
   await page.locator('#close').click();
   await expect(page.locator('#dock #terminal')).toBeVisible();
 });

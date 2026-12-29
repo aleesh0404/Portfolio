@@ -31,7 +31,10 @@ jobs:
           docker build -t portfolio-test .
           docker run -d --name smoke -p 127.0.0.1:8080:80 portfolio-test
           trap 'docker rm -f smoke' EXIT
-          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8080/ | cmp - dist/index.html
+          # The port can accept connections before Nginx is ready to serve HTTP.
+          curl --retry 10 --retry-all-errors --retry-delay 1 --max-time 5 -fsS \
+            http://127.0.0.1:8080/ -o "$RUNNER_TEMP/homepage.html"
+          cmp "$RUNNER_TEMP/homepage.html" dist/index.html
           curl -fsS http://127.0.0.1:8080/terminal.js | cmp - dist/terminal.js
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/package.json)" = 404
       - name: Upload tested site
