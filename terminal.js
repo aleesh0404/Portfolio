@@ -27,11 +27,17 @@
       content: [title, text(card.querySelector('p')), stack, card.querySelector('a').href].join('\n')
     };
   });
+  const certificates = $$('.certificate').map(card => ({
+    title: text(card.querySelector('h3')),
+    detail: text(card.querySelector('.issuer')) + ' · ' + text(card.querySelector('.cert-meta')),
+    link: card.querySelector('.cert-download')
+  }));
   const profile = {
     about: $$('#profile p').map(text).join('\n\n'),
     projects: projects.map(project => project.content).join('\n\n'),
     skills: records('.toolbox > div', 'h3, p'),
     practice: records('#work details', 'summary, p') + '\n' + $('#work a').href,
+    certificates: certificates.map(c => c.title + '\n' + c.detail).join('\n\n'),
     experience: records('#experience article', 'span, h4, strong, p'),
     education: records('#learning article', 'span, h4, p'),
     training: $$('#training dt').map(term => text(term) + ' — ' + text(term.nextElementSibling)).join('\n'),
@@ -51,6 +57,7 @@
     '  whoami      about      projects',
     '  skills      practice   experience',
     '  education   training   personal',
+    '  certificates  Download PDFs',
     '  contact     github     linkedin',
     '  cv          all',
     '',
@@ -68,7 +75,7 @@
     'Use ↑ and ↓ for history and Tab to complete.',
     'Try cd projects, then ls and cat nexus.txt.'
   ].join('\n');
-  const aliases = { work: 'practice', learning: 'education', resume: 'cv', bio: 'about', links: 'contact', cls: 'clear', man: 'help' };
+  const aliases = { certs: 'certificates', work: 'practice', learning: 'education', resume: 'cv', bio: 'about', links: 'contact', cls: 'clear', man: 'help' };
   const commands = ['help', 'all', 'whoami', ...sections, 'github', 'linkedin', 'cv', 'ls', 'cd', 'cat', 'pwd', 'neofetch', 'date', 'history', 'clear', 'exit', 'echo'];
   let cwd = home;
   const history = [];
@@ -156,6 +163,7 @@
 
   // Only the links already published in the document may become clickable.
   const links = new Map([
+    ...certificates.map(c => [c.title, c.link]),
     ...$$('a[href^="https://"]').map(a => [a.href, a]),
     [text($('#email')), $('#email')], [text($('#phone')), $('#phone')], ['Download my CV', $('#cv')]
   ]);
@@ -283,6 +291,7 @@
   });
   if (/Mac|iPhone|iPad/.test(navigator.platform)) $('kbd').textContent = '⌘ K';
   document.addEventListener('keydown', event => {
+    if ($('#cert-preview').open) return;
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       if (!event.repeat) expand();

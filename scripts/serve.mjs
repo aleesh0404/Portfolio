@@ -4,7 +4,7 @@ import { extname } from 'node:path';
 
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
-  '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
+  '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
   '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8'
 };
 const root = new URL('../dist/', import.meta.url);

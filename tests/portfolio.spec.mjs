@@ -76,7 +76,7 @@ test('keyboard, virtual files, input safety, history and shared terminal session
   const latest = page.locator('.entry').last();
   const run = async line => { await field.fill(line); await field.press('Enter'); };
   await page.keyboard.press('Control+k');
-  await expect(page.locator('dialog')).toBeVisible();
+  await expect(page.locator('#console')).toBeVisible();
   await expect(field).toBeFocused();
   await run('ls');
   await expect(latest).toContainText('skills.txt');
@@ -106,7 +106,7 @@ test('keyboard, virtual files, input safety, history and shared terminal session
   for (const value of ['Softwarica', 'Doctor Speed', 'Python', 'NepaCart', 'TryHackMe', 'Nepali', 'aleeshbasnet@gmail.com']) {
     await expect(latest).toContainText(value);
   }
-  await expect(latest.locator('a[download]')).toHaveAttribute('href','Alish-Basnet-CV.pdf');
+  await expect(latest.getByRole('link', {name:'Download my CV'})).toHaveAttribute('href','Alish-Basnet-CV.pdf');
   await page.keyboard.press('Escape');
   await expect(page.locator('#dock #terminal')).toBeVisible();
   await expect(latest).toContainText('NepaCart');
@@ -152,4 +152,35 @@ test('project cards and terminal list the same three projects', async ({page}) =
   await field.fill('cat projects/phantomtap.txt');
   await field.press('Enter');
   await expect(result.locator('a')).toHaveAttribute('href', 'https://github.com/aleesh0404/PhantomTap-Keylogger-');
+});
+
+test('certificate filters, preview, original PDF downloads, and terminal links', async ({page, request}) => {
+  const cards = page.locator('.certificate:visible');
+  await expect(page.locator('#skills + #certificates')).toBeVisible();
+  for (const [name, count] of [['TryHackMe',4],['Red Team Leaders',2],['TCM Security',2],['Hackathon',1],['All',9]]) {
+    await page.locator('.filters').getByRole('button', {name,exact:true}).click();
+    await expect(cards).toHaveCount(count);
+  }
+  const paths = await page.locator('.cert-download').evaluateAll(links => links.map(link => link.href));
+  expect(new Set(paths).size).toBe(9);
+  for (const path of paths) {
+    const response = await request.get(path);
+    expect(response.headers()['content-type']).toBe('application/pdf');
+    expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-');
+  }
+  await page.setViewportSize({width:375,height:812});
+  await cards.first().locator('.cert-view').click();
+  const modal = page.locator('#cert-preview');
+  await expect(modal).toBeVisible();
+  await expect(modal.locator('img')).toHaveJSProperty('naturalWidth',1800);
+  await expect(modal.locator('#open-pdf')).toHaveAttribute('href', paths[0]);
+  const download = page.waitForEvent('download');
+  await modal.locator('#save-pdf').click();
+  expect((await download).suggestedFilename()).toBe('dataforgood-nepal.pdf');
+  await page.keyboard.press('Escape');
+  await expect(modal).toBeHidden();
+  await page.locator('.launch').click();
+  await page.fill('#command','certificates');
+  await page.locator('#command').press('Enter');
+  await expect(page.locator('#output a[download]')).toHaveCount(9);
 });

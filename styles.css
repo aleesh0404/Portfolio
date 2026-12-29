@@ -48,7 +48,7 @@ svg {width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-w
 .brand img {margin-right:11px;image-rendering:pixelated;transition:transform .25s}
 .brand:hover img {transform:translateY(-4px) rotate(-8deg)}
 .brand span {color:var(--lime)}
-nav {gap:clamp(22px,2.5vw,40px)}
+nav {gap:clamp(16px,2vw,32px)}
 nav a {position:relative;font-size:.95rem;color:#bfc7bb;font-weight:500;padding:12px 0}
 nav a[aria-current],nav a:hover,.social a:hover,footer a:hover {color:var(--lime)}
 nav a[aria-current]::after {content:"";position:absolute;bottom:4px;height:2px;left:1px;right:1px;background:var(--lime);border-radius:2px}
@@ -184,6 +184,53 @@ details a {color:var(--lime);text-decoration:underline;text-underline-offset:4px
 .more+.more {margin-top:12px}
 dl {display:grid;grid-template-columns:minmax(160px,25%) 1fr;gap:12px;margin:5px 0 18px}
 dd {margin:0;color:var(--muted)}
+
+/* Certificate library */
+#cert-count {font:500 .85rem var(--mono);color:var(--muted);white-space:nowrap}
+.filters:not([hidden]) {display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.filters button {font-size:.9rem;font-weight:550;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 16px}
+.filters button:hover {border-color:var(--lime)}
+.filters button[aria-pressed=true] {color:var(--bg);background:var(--lime);border-color:var(--lime)}
+.cert-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.certificate:not([hidden]) {display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.certificate:is(:hover,:focus-within) {border-color:#758e45}
+.cert-view {display:grid;position:relative;aspect-ratio:1.4;padding:14px 14px 0}
+.cert-view:focus-visible {outline-offset:-6px}
+.cert-view img {position:absolute;inset:14px 14px 0;width:calc(100% - 28px);height:calc(100% - 14px);object-fit:contain;border-radius:5px}
+.cert-view svg {position:absolute;bottom:10px;right:24px;background:#070908e6;color:var(--text);padding:7px;width:34px;height:34px;border-radius:7px}
+.cert-view:hover svg {color:var(--lime)}
+.cert-info {display:flex;flex-direction:column;flex:1;padding:19px 22px 20px}
+.issuer {font:500 .79rem/1.5 var(--mono);color:var(--lime)}
+.cert-info h3 {margin:7px 0 10px;font-size:1.25rem;line-height:1.24}
+.cert-meta {font-size:.92rem;margin-top:auto}
+.cert-download {font-size:.9rem;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);width:100%}
+.cert-download:hover {color:var(--bright)}
+.cert-download:hover svg {transform:translateY(2px)}
+#cert-preview {color:var(--text);background:var(--panel);border:1px solid #48553d;border-radius:15px;width:min(96vw,1150px);max-width:none;max-height:95dvh;padding:0;overscroll-behavior:contain}
+#cert-preview::backdrop {background:#030703e8;backdrop-filter:blur(6px)}
+.preview-head,.preview-actions {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px}
+.preview-head h2 {font-size:clamp(1rem,2vw,1.35rem);margin:0}
+.preview-head h2::before {content:none}
+#dismiss {width:40px;height:40px;flex:none}
+#preview-image img {display:block;width:100%;height:min(70dvh,68vw);object-fit:contain;background:var(--bg)}
+.preview-actions a {display:flex;align-items:center;gap:6px;font-size:.94rem;min-height:36px}
+@media (max-width:1150px) {
+  .bar {gap:14px}
+  nav {gap:16px}
+  kbd {display:none}
+}
+@media (max-width:1024px) {
+  .cert-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  nav a {font-size:.86rem}
+}
+@media (max-width:650px) {
+  .cert-grid {grid-template-columns:1fr}
+  .filters:not([hidden]) {gap:7px;margin-bottom:20px}
+  .filters button {padding:7px 11px;font-size:.83rem}
+  .preview-head,.preview-actions {padding:10px 12px}
+  .preview-actions a {font-size:.85rem}
+  #certificates .heading {flex-wrap:wrap}
+}
 
 /* Contact */
 #contact {background:var(--lime);color:var(--bg);text-align:center;border:0}
