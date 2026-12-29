@@ -35,12 +35,10 @@
   const profile = {
     about: $$('#profile p').map(text).join('\n\n'),
     projects: projects.map(project => project.content).join('\n\n'),
-    skills: records('.toolbox > div', 'h3, p'),
-    practice: records('#work details', 'summary, p') + '\n' + $('#work a').href,
+    skills: records('.toolbox > div', 'h3, li'),
     certificates: certificates.map(c => c.title + '\n' + c.detail).join('\n\n'),
     experience: records('#experience article', 'span, h4, strong, p'),
     education: records('#learning article', 'span, h4, p'),
-    training: $$('#training dt').map(term => text(term) + ' — ' + text(term.nextElementSibling)).join('\n'),
     personal: $$('#personal dt').map(term => text(term) + ' — ' + text(term.nextElementSibling)).join('\n'),
     contact: [text($('#email')), text($('#phone')), $('#github').href, $('#linkedin').href].join('\n')
   };
@@ -55,8 +53,8 @@
   const help = [
     'PORTFOLIO',
     '  whoami      about      projects',
-    '  skills      practice   experience',
-    '  education   training   personal',
+    '  skills      experience education',
+    '  personal',
     '  certificates  Download PDFs',
     '  contact     github     linkedin',
     '  cv          all',
@@ -75,7 +73,7 @@
     'Use ↑ and ↓ for history and Tab to complete.',
     'Try cd projects, then ls and cat nexus.txt.'
   ].join('\n');
-  const aliases = { certs: 'certificates', work: 'practice', learning: 'education', resume: 'cv', bio: 'about', links: 'contact', cls: 'clear', man: 'help' };
+  const aliases = { certs: 'certificates', learning: 'education', resume: 'cv', bio: 'about', links: 'contact', cls: 'clear', man: 'help' };
   const commands = ['help', 'all', 'whoami', ...sections, 'github', 'linkedin', 'cv', 'ls', 'cd', 'cat', 'pwd', 'neofetch', 'date', 'history', 'clear', 'exit', 'echo'];
   let cwd = home;
   const history = [];

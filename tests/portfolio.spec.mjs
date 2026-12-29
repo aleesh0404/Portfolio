@@ -59,11 +59,14 @@ test('mobile navigation, details and terminal input', async ({page}) => {
   await expect(page.locator('nav')).toBeHidden();
   await expect(page).toHaveURL(/#journey$/);
   await expect(page.locator('#journey .more')).toHaveCount(0);
-  await expect(page.locator('#skills #work + #training + #personal')).toHaveCount(1);
-  await page.locator('#skills #training summary').click();
+  await expect(page.locator('#work, #training')).toHaveCount(0);
+  await expect(page.locator('.toolbox li')).toHaveText([
+    'Web application security', 'Network security', 'OWASP Top 10',
+    'Python', 'C (basics)', 'HTML & CSS', 'JavaScript (basics)',
+    'Burp Suite Community', 'Wireshark', 'Ghidra'
+  ]);
   await page.locator('#skills #personal summary').click();
   await expect(page.locator('#personal dl')).toBeVisible();
-  await expect(page.locator('#training dl')).toBeVisible();
   await page.locator('.launch').click();
   await page.locator('#help').click();
   await expect(page.locator('#output')).toContainText('PORTFOLIO');

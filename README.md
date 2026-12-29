@@ -11,8 +11,8 @@ Click **Terminal** or press **Ctrl+K** (⌘K on macOS). Press Escape to return t
 | Command | Result |
 | --- | --- |
 | `help`, `all`, `whoami`, `neofetch` | Command guide, full profile, or introduction |
-| `about`, `skills`, `projects`, `practice` | Background and technical work |
-| `experience`, `education`, `training`, `personal` | Work, study, languages, and interests |
+| `about`, `skills`, `projects` | Background and technical work |
+| `experience`, `education`, `personal` | Work, study, languages, and interests |
 | `certificates`, `certs` | Download the original certificate PDFs |
 | `contact`, `github`, `linkedin`, `cv` | Clickable contact links and CV |
 | `ls`, `pwd`, `cd projects`, `cat nexus.txt`, `cd ..` | Browse the read-only virtual files |
