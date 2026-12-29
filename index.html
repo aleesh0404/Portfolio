@@ -45,9 +45,9 @@
         <a href="#top" aria-current="location">Home</a>
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#certificates">Certificates</a>
         <a href="#journey">Journey</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-controls">
@@ -126,40 +126,81 @@
         </article>
       </div>
     </section>
-    <section id="skills" class="wrap block" aria-labelledby="skills-title">
-      <h2 id="skills-title">Skills &amp; practice</h2>
-      <div class="toolbox">
-        <div>
-          <h3><svg aria-hidden="true"><use href="#i-shield"/></svg>Security</h3>
-          <p>Web application security, ethical hacking, penetration testing fundamentals, OWASP Top 10</p>
+    <section class="wrap block" id="journey" aria-labelledby="journey-title">
+      <h2 id="journey-title">My journey</h2>
+      <div class="history">
+        <div id="experience">
+          <h3>Experience</h3>
+          <article>
+            <span>Aug 2025 – Nov 2025</span>
+            <h4>Administrative Assistant</h4>
+            <strong>NepaCart Logistics · Kathmandu</strong>
+            <p>I maintained shipment records, prepared reports, and coordinated scheduling and delivery queries.</p>
+          </article>
+          <article>
+            <span>Apr 2023 – Oct 2023</span>
+            <h4>Administrative Assistant</h4>
+            <strong>Elites Logistics · Kathmandu</strong>
+            <p>I kept records up to date and helped clients and internal teams resolve scheduling and delivery questions.</p>
+          </article>
         </div>
-        <div>
-          <h3><svg aria-hidden="true"><use href="#i-code"/></svg>Code &amp; web</h3>
-          <p>Python, SQL, MySQL, HTML, CSS, and the basics of JavaScript, React, and Node.js</p>
-        </div>
-        <div>
-          <h3><svg aria-hidden="true"><use href="#i-terminal"/></svg>Tools</h3>
-          <p>Burp Suite Community, Git, GitHub, MySQL Workbench, Linux fundamentals</p>
+        <div id="learning">
+          <h3>Education</h3>
+          <article>
+            <span>Expected 2027</span>
+            <h4>BSc (Hons) Ethical Hacking and Cyber Security</h4>
+            <p>Softwarica College of IT &amp; E-Commerce, Kathmandu</p>
+          </article>
+          <article>
+            <span>2022 – 2023</span>
+            <h4>Higher Secondary (+2)</h4>
+            <p>The Chandbagh School, Basbari · GPA 3.23</p>
+          </article>
+          <article>
+            <span>2021</span>
+            <h4>Secondary Education Examination (SEE)</h4>
+            <p>Anmol Jyoti School, Maligaun · GPA 3.55</p>
+          </article>
         </div>
       </div>
-      <div id="work" class="practice">
-        <h3>Hands-on practice</h3>
-        <div>
-          <details open>
-            <summary>Web application security labs</summary>
-            <p>I use Burp Suite to study SQL injection, cross-site scripting, and CSRF in the <a href="https://portswigger.net/web-security" target="_blank" rel="noreferrer">PortSwigger Web Security Academy</a> labs.</p>
-          </details>
-          <details>
-            <summary>Capture the flag challenges</summary>
-            <p>I work with teammates to break challenges into smaller problems, test ideas, and use Python scripts for repetitive tasks.</p>
-          </details>
-          <details>
-            <summary>Hackathon prototypes</summary>
-            <p>My teammates and I turn a rough idea into a working prototype and present it before the deadline.</p>
-          </details>
-        </div>
-      </div>
+      <details class="more" id="training">
+        <summary>Training &amp; coursework</summary>
+        <dl>
+          <dt>TryHackMe</dt><dd>CompTIA PenTest+ Path, Web Fundamentals, Cyber Security 101, Pre Security</dd>
+          <dt>TCM Security</dt><dd>Linux 100 and Programming 100 fundamentals</dd>
+          <dt>Game hacking development</dt><dd>Fundamentals of reverse engineering and memory manipulation</dd>
+          <dt>PortSwigger Academy</dt><dd>Ongoing self-directed web security labs</dd>
+        </dl>
+      </details>
+      <details class="more" id="personal">
+        <summary>Languages &amp; strengths</summary>
+        <dl>
+          <dt>Languages</dt><dd>Nepali (native), English (fluent)</dd>
+          <dt>Strengths</dt><dd>Problem solving, analytical thinking, teamwork, communication, time management, and attention to detail</dd>
+          <dt>Interests</dt><dd>Digital forensics, frontend development, penetration testing</dd>
+        </dl>
+      </details>
     </section>
+
+    <div id="dock" class="wrap block">
+      <section id="terminal" aria-label="Interactive portfolio terminal">
+        <div class="terminal-bar">
+          <h2><svg aria-hidden="true"><use href="#i-terminal"/></svg>Terminal</h2>
+          <button type="button" data-launch aria-label="Expand terminal" title="Expand terminal"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+          <button type="button" id="close" aria-label="Close terminal" title="Close terminal (Esc)"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <div id="screen" tabindex="0" role="region" aria-label="Terminal scrollback">
+          <div id="output" role="log" aria-label="Command output" aria-live="polite" aria-relevant="additions">
+            <p class="entry">Type <button id="help" type="button">help</button> for commands.</p>
+          </div>
+          <form id="command-form" autocomplete="off">
+            <label for="command"><b>guest@alish</b><span class="path" id="path">:~</span>$</label>
+            <input id="command" placeholder=" " type="text" aria-label="Terminal command" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="240" enterkeyhint="go">
+          </form>
+        </div>
+        <noscript>JavaScript is required for terminal commands. You can read the full portfolio on this page.</noscript>
+      </section>
+    </div>
 
     <section class="wrap block" id="certificates" aria-labelledby="cert-title">
       <div class="heading">
@@ -285,81 +326,40 @@
       </div>
     </section>
 
-    <section class="wrap block" id="journey" aria-labelledby="journey-title">
-      <h2 id="journey-title">My journey</h2>
-      <div class="history">
-        <div id="experience">
-          <h3>Experience</h3>
-          <article>
-            <span>Aug 2025 – Nov 2025</span>
-            <h4>Administrative Assistant</h4>
-            <strong>NepaCart Logistics · Kathmandu</strong>
-            <p>I maintained shipment records, prepared reports, and coordinated scheduling and delivery queries.</p>
-          </article>
-          <article>
-            <span>Apr 2023 – Oct 2023</span>
-            <h4>Administrative Assistant</h4>
-            <strong>Elites Logistics · Kathmandu</strong>
-            <p>I kept records up to date and helped clients and internal teams resolve scheduling and delivery questions.</p>
-          </article>
+    <section id="skills" class="wrap block" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills &amp; practice</h2>
+      <div class="toolbox">
+        <div>
+          <h3><svg aria-hidden="true"><use href="#i-shield"/></svg>Security</h3>
+          <p>Web application security, ethical hacking, penetration testing fundamentals, OWASP Top 10</p>
         </div>
-        <div id="learning">
-          <h3>Education</h3>
-          <article>
-            <span>Expected 2027</span>
-            <h4>BSc (Hons) Ethical Hacking and Cyber Security</h4>
-            <p>Softwarica College of IT &amp; E-Commerce, Kathmandu</p>
-          </article>
-          <article>
-            <span>2022 – 2023</span>
-            <h4>Higher Secondary (+2)</h4>
-            <p>The Chandbagh School, Basbari · GPA 3.23</p>
-          </article>
-          <article>
-            <span>2021</span>
-            <h4>Secondary Education Examination (SEE)</h4>
-            <p>Anmol Jyoti School, Maligaun · GPA 3.55</p>
-          </article>
+        <div>
+          <h3><svg aria-hidden="true"><use href="#i-code"/></svg>Code &amp; web</h3>
+          <p>Python, SQL, MySQL, HTML, CSS, and the basics of JavaScript, React, and Node.js</p>
+        </div>
+        <div>
+          <h3><svg aria-hidden="true"><use href="#i-terminal"/></svg>Tools</h3>
+          <p>Burp Suite Community, Git, GitHub, MySQL Workbench, Linux fundamentals</p>
         </div>
       </div>
-      <details class="more" id="training">
-        <summary>Training &amp; coursework</summary>
-        <dl>
-          <dt>TryHackMe</dt><dd>CompTIA PenTest+ Path, Web Fundamentals, Cyber Security 101, Pre Security</dd>
-          <dt>TCM Security</dt><dd>Linux 100 and Programming 100 fundamentals</dd>
-          <dt>Game hacking development</dt><dd>Fundamentals of reverse engineering and memory manipulation</dd>
-          <dt>PortSwigger Academy</dt><dd>Ongoing self-directed web security labs</dd>
-        </dl>
-      </details>
-      <details class="more" id="personal">
-        <summary>Languages &amp; strengths</summary>
-        <dl>
-          <dt>Languages</dt><dd>Nepali (native), English (fluent)</dd>
-          <dt>Strengths</dt><dd>Problem solving, analytical thinking, teamwork, communication, time management, and attention to detail</dd>
-          <dt>Interests</dt><dd>Digital forensics, frontend development, penetration testing</dd>
-        </dl>
-      </details>
+      <div id="work" class="practice">
+        <h3>Hands-on practice</h3>
+        <div>
+          <details open>
+            <summary>Web application security labs</summary>
+            <p>I use Burp Suite to study SQL injection, cross-site scripting, and CSRF in the <a href="https://portswigger.net/web-security" target="_blank" rel="noreferrer">PortSwigger Web Security Academy</a> labs.</p>
+          </details>
+          <details>
+            <summary>Capture the flag challenges</summary>
+            <p>I work with teammates to break challenges into smaller problems, test ideas, and use Python scripts for repetitive tasks.</p>
+          </details>
+          <details>
+            <summary>Hackathon prototypes</summary>
+            <p>My teammates and I turn a rough idea into a working prototype and present it before the deadline.</p>
+          </details>
+        </div>
+      </div>
     </section>
-
-    <div id="dock" class="wrap block">
-      <section id="terminal" aria-label="Interactive portfolio terminal">
-        <div class="terminal-bar">
-          <h2><svg aria-hidden="true"><use href="#i-terminal"/></svg>Terminal</h2>
-          <button type="button" data-launch aria-label="Expand terminal" title="Expand terminal"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
-          <button type="button" id="close" aria-label="Close terminal" title="Close terminal (Esc)"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
-        </div>
-        <div id="screen" tabindex="0" role="region" aria-label="Terminal scrollback">
-          <div id="output" role="log" aria-label="Command output" aria-live="polite" aria-relevant="additions">
-            <p class="entry">Type <button id="help" type="button">help</button> for commands.</p>
-          </div>
-          <form id="command-form" autocomplete="off">
-            <label for="command"><b>guest@alish</b><span class="path" id="path">:~</span>$</label>
-            <input id="command" placeholder=" " type="text" aria-label="Terminal command" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="240" enterkeyhint="go">
-          </form>
-        </div>
-        <noscript>JavaScript is required for terminal commands. You can read the full portfolio on this page.</noscript>
-      </section>
-    </div>
 
     <section id="contact" class="block" aria-labelledby="contact-title">
       <div class="wrap">

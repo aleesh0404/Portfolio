@@ -44,7 +44,7 @@ test('mobile navigation, details and terminal input', async ({page}) => {
   for (const width of [320, 375, 390, 768, 900, 1024, 1440]) {
     await page.setViewportSize({width, height: 840});
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-    await expect(page.locator('#dock + #contact')).toHaveCount(1);
+    await expect(page.locator('#journey + #dock + #certificates + #skills + #contact')).toHaveCount(1);
     const {width: contentWidth} = await page.locator('#projects').boundingBox();
     for (const selector of ['#profile', '#terminal']) {
       const box = await page.locator(selector).boundingBox();
@@ -156,7 +156,7 @@ test('project cards and terminal list the same three projects', async ({page}) =
 
 test('certificate filters, preview, original PDF downloads, and terminal links', async ({page, request}) => {
   const cards = page.locator('.certificate:visible');
-  await expect(page.locator('#skills + #certificates')).toBeVisible();
+  await expect(page.locator('#dock + #certificates')).toBeVisible();
   for (const [name, count] of [['TryHackMe',4],['Red Team Leaders',2],['TCM Security',2],['Hackathon',1],['All',9]]) {
     await page.locator('.filters').getByRole('button', {name,exact:true}).click();
     await expect(cards).toHaveCount(count);
