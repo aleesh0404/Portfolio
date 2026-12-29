@@ -12,7 +12,7 @@
   const output = $('#output');
   const viewport = $('#screen');
   const path = $('#path');
-  const home = '/home/guest';
+  const home = '/home/alish';
 
   // Read even collapsed sections so the terminal always matches the site.
   function records(selector, fields) {
@@ -195,7 +195,7 @@
     entry.className = 'entry';
     const prompt = document.createElement('div');
     const user = document.createElement('b');
-    user.textContent = 'guest@alish';
+    user.textContent = 'alish@alish';
     const location = document.createElement('span');
     location.className = 'path';
     location.textContent = path.textContent;

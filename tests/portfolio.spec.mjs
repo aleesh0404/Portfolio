@@ -44,7 +44,9 @@ test('mobile navigation, details and terminal input', async ({page}) => {
   for (const width of [320, 375, 390, 768, 900, 1024, 1440]) {
     await page.setViewportSize({width, height: 840});
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-    await expect(page.locator('#journey + #dock + #certificates + #skills + #contact')).toHaveCount(1);
+    await expect(page.locator('#journey + #dock + #skills + #certificates + #contact')).toHaveCount(1);
+    expect((await page.locator('#terminal').boundingBox()).height).toBeGreaterThan(580);
+    await expect(page.locator('#command-form b')).toHaveText('alish@alish');
     const {width: contentWidth} = await page.locator('#projects').boundingBox();
     for (const selector of ['#profile', '#terminal']) {
       const box = await page.locator(selector).boundingBox();
@@ -91,7 +93,8 @@ test('keyboard, virtual files, input safety, history and shared terminal session
   await expect(latest).toContainText('Python');
   await run('cd projects');
   await run('pwd');
-  await expect(latest).toContainText('/home/guest/projects');
+  await expect(latest.locator('b')).toHaveText('alish@alish');
+  await expect(latest).toContainText('/home/alish/projects');
   await run('cat nexus.txt');
   await expect(latest).toContainText('Scapy');
   await field.press('ArrowUp');
@@ -160,7 +163,7 @@ test('project cards and terminal list the same three projects', async ({page}) =
 
 test('certificate filters, preview, original PDF downloads, and terminal links', async ({page, request}) => {
   const cards = page.locator('.certificate:visible');
-  await expect(page.locator('#dock + #certificates')).toBeVisible();
+  await expect(page.locator('#skills + #certificates')).toBeVisible();
   for (const [name, count] of [['TryHackMe',4],['Red Team Leaders',2],['TCM Security',2],['Hackathon',1],['All',9]]) {
     await page.locator('.filters').getByRole('button', {name,exact:true}).click();
     await expect(cards).toHaveCount(count);
