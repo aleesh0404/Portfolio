@@ -105,7 +105,7 @@ h1 span {color:var(--lime)}
 .link svg,.contacts svg {width:18px;transition:transform .2s}
 .link:hover svg,.contacts a:hover svg,.project a:hover svg {transform:translate(2px,-2px)}
 .bio .link {margin-top:20px}
-#dock {--height:clamp(510px,72svh,820px);min-height:calc(var(--height) + 2 * var(--pad));--pad:clamp(46px,6vw,85px);padding-block:var(--pad)}
+#dock {--height:clamp(560px,80svh,900px);min-height:calc(var(--height) + 2 * var(--pad));--pad:clamp(46px,6vw,85px);padding-block:var(--pad)}
 #terminal {display:flex;flex-direction:column;overflow:hidden;width:100%;height:var(--height);background:var(--terminal);border:1px solid #354033;border-radius:15px;font:400 .96rem/1.75 var(--mono);color:var(--text);box-shadow:0 16px 60px #0003,0 0 65px #caff3606}
 #terminal:focus-within {border-color:#728942}
 .terminal-bar {display:grid;grid-template-columns:1fr auto;height:56px;align-items:center;padding:0 15px 0 20px;background:#171e16;border-bottom:1px solid var(--line);flex:none}
