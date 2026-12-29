@@ -171,7 +171,7 @@ details[open]>summary::after {content:"−"}
 summary:hover {color:var(--lime)}
 details p {padding:0 36px 22px 0}
 details a {color:var(--lime);text-decoration:underline;text-underline-offset:4px}
-.history {display:grid;grid-template-columns:1fr 1fr;gap:9%;margin:0 0 44px}
+.history {display:grid;grid-template-columns:1fr 1fr;gap:9%}
 .history h3 {margin-bottom:26px}
 .history article {position:relative;padding:0 0 29px 28px;border-left:1px solid #435238}
 .history article:last-child {padding-bottom:0}
@@ -181,6 +181,7 @@ details a {color:var(--lime);text-decoration:underline;text-underline-offset:4px
 .history p,.history strong {font-size:.96rem}
 .history strong+p {margin-top:6px}
 .more {background:var(--panel);padding:4px 24px;border:1px solid var(--line);border-radius:10px}
+.practice+.more {margin-top:clamp(26px,4vw,44px)}
 .more+.more {margin-top:12px}
 dl {display:grid;grid-template-columns:minmax(160px,25%) 1fr;gap:12px;margin:5px 0 18px}
 dd {margin:0;color:var(--muted)}
@@ -312,7 +313,7 @@ footer>span {gap:5px}
   .tags {gap:8px}
   .tags li {font-size:.78rem}
   h3 {font-size:1.32rem}
-  .history {gap:40px;margin-bottom:34px}
+  .history {gap:40px}
   .toolbox {gap:26px}
   .practice {margin-top:26px;padding-top:14px}
   .more {padding:2px 16px}

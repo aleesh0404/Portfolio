@@ -56,7 +56,11 @@ test('mobile navigation, details and terminal input', async ({page}) => {
   await page.locator('nav a[href="#journey"]').click();
   await expect(page.locator('nav')).toBeHidden();
   await expect(page).toHaveURL(/#journey$/);
-  await page.locator('#training summary').click();
+  await expect(page.locator('#journey .more')).toHaveCount(0);
+  await expect(page.locator('#skills #work + #training + #personal')).toHaveCount(1);
+  await page.locator('#skills #training summary').click();
+  await page.locator('#skills #personal summary').click();
+  await expect(page.locator('#personal dl')).toBeVisible();
   await expect(page.locator('#training dl')).toBeVisible();
   await page.locator('.launch').click();
   await page.locator('#help').click();
