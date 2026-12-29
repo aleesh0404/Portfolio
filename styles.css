@@ -178,7 +178,6 @@ body:has(dialog[open]) {overflow:hidden}
 #personal h3 svg {width:24px;color:var(--lime)}
 #personal ul {list-style:none;margin:18px 0 0;padding:0;color:var(--muted)}
 .spoken li {display:flex;align-items:center;justify-content:space-between;padding:6px 0;max-width:245px}
-.spoken li+li {border-top:1px solid var(--line)}
 .spoken span {font:500 .8rem var(--mono);color:var(--text)}
 .strengths {display:flex;gap:8px;flex-wrap:wrap}
 .strengths li {font-size:.875rem;padding:4px 10px;border-radius:7px;border:1px solid #344032;background:var(--panel);color:#c8d2c3}
@@ -194,7 +193,6 @@ body:has(dialog[open]) {overflow:hidden}
 }
 
 /* Certificate library */
-#skills + #certificates {border-top:0}
 #cert-count {font:500 .85rem var(--mono);color:var(--muted);white-space:nowrap}
 .filters:not([hidden]) {display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
 .filters button {font-size:.9rem;font-weight:550;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 16px}
