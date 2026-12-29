@@ -138,3 +138,18 @@ test('hero envelope opens Gmail compose addressed to Alish', async ({page, conte
   expect(url.searchParams.get('view')).toBe('cm');
   expect(url.searchParams.get('to')).toBe('aleeshbasnet@gmail.com');
 });
+
+test('project cards and terminal list the same three projects', async ({page}) => {
+  const names = ['Nexus NIDPS', 'PhantomTap', 'Doctor Speed'];
+  await expect(page.locator('#projects h3')).toHaveText(names);
+  await page.locator('.launch').click();
+  const field = page.locator('#command');
+  await field.fill('projects');
+  await field.press('Enter');
+  const result = page.locator('#output .entry').last();
+  for (const name of names) await expect(result).toContainText(name);
+  await expect(result.locator('a')).toHaveCount(3);
+  await field.fill('cat projects/phantomtap.txt');
+  await field.press('Enter');
+  await expect(result.locator('a')).toHaveAttribute('href', 'https://github.com/aleesh0404/PhantomTap-Keylogger-');
+});
