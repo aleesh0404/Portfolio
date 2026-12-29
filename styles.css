@@ -157,7 +157,7 @@ body:has(dialog[open]) {overflow:hidden}
 .tags li {font:400 .73rem var(--mono);color:#d3dfcc;padding:5px 8px;background:#ffffff0a;border:1px solid #ffffff12;border-radius:5px}
 
 /* Practice and timeline */
-.toolbox,#personal {gap:6%}
+.toolbox,#personal {column-gap:6%}
 .toolbox ul {padding-left:1.25rem;margin-bottom:0;color:var(--muted);line-height:1.95}
 .toolbox li::marker {color:var(--lime)}
 .toolbox h3 {gap:12px}
@@ -267,7 +267,7 @@ footer>span {gap:5px}
   .sky::after {background:linear-gradient(90deg,#070908f2,#070908ea 34%,#070908aa 46%,transparent 68%),linear-gradient(0deg,#070908d9,transparent 15%)}
   .project {padding:20px}
   .cards {gap:16px}
-  .toolbox,#personal {gap:4%}
+  .toolbox,#personal {column-gap:4%}
   .history {gap:6%}
   #screen {padding:16px}
 }
