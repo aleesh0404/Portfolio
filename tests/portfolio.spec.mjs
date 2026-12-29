@@ -40,7 +40,7 @@ test('original lime and charcoal palette is consistent across sections', async (
   await expect(page.locator('#screen b').first()).toHaveCSS('color', lime);
 });
 
-test('mobile navigation, details and terminal input', async ({page}) => {
+test('mobile navigation, personal skills and terminal input', async ({page}) => {
   for (const width of [320, 375, 390, 768, 900, 1024, 1440]) {
     await page.setViewportSize({width, height: 840});
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
@@ -58,15 +58,20 @@ test('mobile navigation, details and terminal input', async ({page}) => {
   await page.locator('nav a[href="#journey"]').click();
   await expect(page.locator('nav')).toBeHidden();
   await expect(page).toHaveURL(/#journey$/);
-  await expect(page.locator('#journey .more')).toHaveCount(0);
   await expect(page.locator('#work, #training')).toHaveCount(0);
   await expect(page.locator('.toolbox li')).toHaveText([
     'Web application security', 'Network security', 'OWASP Top 10',
     'Python', 'C (basics)', 'HTML & CSS', 'JavaScript (basics)',
     'Burp Suite Community', 'Wireshark', 'Ghidra'
   ]);
-  await page.locator('#skills #personal summary').click();
-  await expect(page.locator('#personal dl')).toBeVisible();
+  await expect(page.locator('#personal h3')).toHaveText(['Spoken languages', 'Strengths', 'Interests']);
+  await expect(page.locator('#personal li')).toHaveCount(11);
+  await expect(page.locator('#personal .strengths')).toBeVisible();
+  for (const heading of await page.locator('main h2').all()) {
+    await expect(heading).toHaveCSS('color', 'rgb(202, 255, 54)');
+    expect(await heading.evaluate(el => getComputedStyle(el, '::before').content)).toBe('none');
+  }
+  await expect(page.locator('#personal h3').first()).toHaveCSS('color', 'rgb(242, 245, 236)');
   await page.locator('.launch').click();
   await page.locator('#help').click();
   await expect(page.locator('#output')).toContainText('PORTFOLIO');

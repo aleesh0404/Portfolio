@@ -39,7 +39,7 @@
     certificates: certificates.map(c => c.title + '\n' + c.detail).join('\n\n'),
     experience: records('#experience article', 'span, h4, strong, p'),
     education: records('#learning article', 'span, h4, p'),
-    personal: $$('#personal dt').map(term => text(term) + ' — ' + text(term.nextElementSibling)).join('\n'),
+    personal: records('#personal > div', 'h3, li'),
     contact: [text($('#email')), text($('#phone')), $('#github').href, $('#linkedin').href].join('\n')
   };
   const identity = 'Alish Basnet · Cybersecurity & IT Undergraduate';
