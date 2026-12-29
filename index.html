@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a15">
+  <meta name="description" content="Alish Basnet, a cybersecurity and IT undergraduate in Kathmandu, Nepal. Explore my ethical hacking practice, software projects, and interactive portfolio terminal.">
+  <title>Alish Basnet · Cybersecurity &amp; IT</title>
+  <link rel="icon" type="image/svg+xml" href="assets/ghost.svg">
+  <link rel="canonical" href="https://aleesh0404.github.io/Portfolio/">
+  <meta property="og:title" content="Alish Basnet · Cybersecurity &amp; IT">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aleesh0404.github.io/Portfolio/">
+  <meta property="og:description" content="Explore my projects, security labs, and interactive terminal from Kathmandu, Nepal.">
+  <meta property="og:image" content="https://aleesh0404.github.io/Portfolio/assets/kathmandu.webp">
+  <meta property="og:image:alt" content="Pixel art of a programmer and cat overlooking Kathmandu at dusk.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="font" href="assets/fonts/space-grotesk.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/kathmandu.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+  <script defer src="terminal.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol viewBox="0 0 24 24" id="i-terminal"><path d="m4 5 7 7-7 7m9 0h8"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-up-right"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-down"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-pin"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-mail"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-github"><path fill="currentColor" stroke="none" d="M12 .75a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.15c-3.21.69-3.89-1.36-3.89-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.75.4-1.26.73-1.55-2.56-.28-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.58.24 2.75.12 3.04.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.27 5.69.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .75Z"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-linkedin"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.1 1.5h17.8a1.6 1.6 0 0 1 1.6 1.6v17.8a1.6 1.6 0 0 1-1.6 1.6H3.1a1.6 1.6 0 0 1-1.6-1.6V3.1a1.6 1.6 0 0 1 1.6-1.6ZM4.6 9h3.1v10.4H4.6zm1.55-5a1.83 1.83 0 1 0 0 3.66 1.83 1.83 0 0 0 0-3.66ZM10 9h3v1.45h.05c.43-.82 1.49-1.7 3.08-1.7 3.3 0 3.92 2.16 3.92 4.98v5.67h-3.14v-5.04c0-1.2-.03-2.75-1.69-2.75-1.7 0-2.04 1.31-2.04 2.66v5.13H10Z"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-expand"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-close"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-copy"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16q-1 0-1-2V5q0-2 2-2h9q2 0 2 2"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-code"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-shield"><path d="M12 2 3.5 5.5v6C3.5 17 12 22 12 22s8.5-5 8.5-10.5v-6zM8 12l3 3 5-6"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-up"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a href="#top" class="brand" aria-label="alish.sh — Alish Basnet home"><img src="assets/ghost.svg" width="34" height="34" alt="">alish<span>.sh</span></a>
+      <nav id="menu" aria-label="Main">
+        <a href="#top" aria-current="location">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-controls">
+        <button class="launch" type="button" data-launch aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+          <svg aria-hidden="true"><use href="#i-terminal"/></svg>Terminal<kbd>Ctrl K</kbd>
+        </button>
+        <button id="toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="sky" aria-hidden="true">
+        <img src="assets/kathmandu.webp" width="1942" height="809" alt="" fetchpriority="high">
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="wrap intro">
+        <div class="available"><span></span>Available for internships</div>
+        <h1 id="name">Alish <span>Basnet.</span></h1>
+        <p class="role"><span aria-hidden="true">&gt;</span> Cybersecurity &amp; IT Undergraduate<span class="cursor" aria-hidden="true"></span></p>
+        <p class="summary">I explore how web applications break and how to make them safer through ethical hacking, hands-on labs, and CTF challenges.</p>
+        <div class="actions">
+          <a class="button primary" href="#contact">Get in touch <svg aria-hidden="true"><use href="#i-up-right"/></svg></a>
+          <a class="button secondary" id="cv" href="Alish-Basnet-CV.pdf" download><svg aria-hidden="true"><use href="#i-down"/></svg>Download CV</a>
+        </div>
+        <div class="social">
+          <a id="github" href="https://github.com/aleesh0404" target="_blank" rel="noreferrer" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+          <a id="linkedin" href="https://linkedin.com/in/alish-basnet-b03a762b6" target="_blank" rel="noreferrer" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+          <a href="mailto:aleeshbasnet@gmail.com" aria-label="Email Alish"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+          <span class="where"><svg aria-hidden="true"><use href="#i-pin"/></svg>Kathmandu, Nepal</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="wrap block about" aria-labelledby="about-title">
+      <div class="bio">
+        <h2 id="about-title">About me</h2>
+        <div id="profile">
+          <p>I’m Alish, a cybersecurity student at <strong>Softwarica College</strong> in Kathmandu. I’m working toward a BSc (Hons) in Ethical Hacking and Cyber Security, with graduation expected in 2027.</p>
+          <p>I like following a request from the browser to the server, figuring out where trust breaks down, and testing a fix. I’m also interested in digital forensics and frontend development.</p>
+          <p>I’m looking for a cybersecurity internship in Kathmandu or remotely.</p>
+        </div>
+        <a class="link" href="#projects">Explore my projects <svg aria-hidden="true"><use href="#i-up-right"/></svg></a>
+      </div>
+      <div id="dock">
+        <section id="terminal" aria-label="Interactive portfolio terminal">
+          <div class="terminal-bar">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="terminal-title">guest@alish: ~</span>
+            <button type="button" data-launch aria-label="Expand terminal" title="Expand terminal"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+            <button type="button" id="close" aria-label="Close terminal" title="Close terminal (Esc)"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
+          <div id="screen" tabindex="0" role="region" aria-label="Terminal scrollback">
+            <div id="output" role="log" aria-label="Command output" aria-live="polite" aria-relevant="additions">
+              <div class="entry"><div><b>guest@alish</b><span class="path">:~</span>$ whoami</div>
+                <p>Alish Basnet · Cybersecurity &amp; IT Undergraduate</p>
+                <p>Welcome to my interactive portfolio!<br>Type <em>help</em> for commands or <em>all</em> for my full profile.</p>
+              </div>
+            </div>
+            <form id="command-form" autocomplete="off">
+              <label for="command"><b>guest@alish</b><span class="path" id="path">:~</span>$</label>
+              <input id="command" placeholder=" " type="text" aria-label="Terminal command" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="240" enterkeyhint="go">
+            </form>
+          </div>
+          <div id="suggestions" aria-label="Quick commands">
+            <button type="button">help</button><button type="button">skills</button><button type="button">projects</button><button type="button">contact</button><button type="button">all</button>
+          </div>
+          <noscript>JavaScript is required for terminal commands. You can read the full portfolio on this page.</noscript>
+        </section>
+      </div>
+    </section>
+    <section id="projects" class="wrap block" aria-labelledby="projects-title">
+      <div class="heading">
+        <h2 id="projects-title">Projects</h2>
+        <a class="link" href="https://github.com/aleesh0404?tab=repositories" target="_blank" rel="noreferrer">More on GitHub <svg aria-hidden="true"><use href="#i-up-right"/></svg></a>
+      </div>
+      <div class="cards">
+        <article>
+          <div class="art"><img src="assets/nexus.svg" alt="" width="116" height="105" loading="lazy"></div>
+          <div class="project">
+            <h3><a href="https://github.com/aleesh0404/Nexus_NIDPS" target="_blank" rel="noreferrer">Nexus NIDPS <svg aria-hidden="true"><use href="#i-up-right"/></svg></a></h3>
+            <p>A desktop app that monitors network traffic, flags suspicious activity, and lets users review alerts and block IP addresses.</p>
+            <ul class="tags"><li>Python</li><li>Scapy</li><li>CustomTkinter</li></ul>
+          </div>
+        </article>
+        <article>
+          <div class="art"><img src="assets/speed.svg" alt="" width="116" height="105" loading="lazy"></div>
+          <div class="project">
+            <h3><a href="https://github.com/aleesh0404/DoctorSpeed" target="_blank" rel="noreferrer">Doctor Speed <svg aria-hidden="true"><use href="#i-up-right"/></svg></a></h3>
+            <p>A browser-based internet speed dashboard that puts a connection check and a live clock on one screen.</p>
+            <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+          </div>
+        </article>
+        <article>
+          <div class="art"><img src="assets/streamly.svg" alt="" width="116" height="105" loading="lazy"></div>
+          <div class="project">
+            <h3><a href="https://github.com/aleesh0404/Streamly-Process-management-Codes" target="_blank" rel="noreferrer">Streamly <svg aria-hidden="true"><use href="#i-up-right"/></svg></a></h3>
+            <p>Small C programs that demonstrate CPU scheduling, interprocess communication, and race conditions on Linux and Windows.</p>
+            <ul class="tags"><li>C</li><li>Linux</li><li>Windows</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="skills" class="wrap block" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills &amp; practice</h2>
+      <div class="toolbox">
+        <div>
+          <h3><svg aria-hidden="true"><use href="#i-shield"/></svg>Security</h3>
+          <p>Web application security, ethical hacking, penetration testing fundamentals, OWASP Top 10</p>
+        </div>
+        <div>
+          <h3><svg aria-hidden="true"><use href="#i-code"/></svg>Code &amp; web</h3>
+          <p>Python, SQL, MySQL, HTML, CSS, and the basics of JavaScript, React, and Node.js</p>
+        </div>
+        <div>
+          <h3><svg aria-hidden="true"><use href="#i-terminal"/></svg>Tools</h3>
+          <p>Burp Suite Community, Git, GitHub, MySQL Workbench, Linux fundamentals</p>
+        </div>
+      </div>
+      <div id="work" class="practice">
+        <h3>Hands-on practice</h3>
+        <div>
+          <details open>
+            <summary>Web application security labs</summary>
+            <p>I use Burp Suite to study SQL injection, cross-site scripting, and CSRF in the <a href="https://portswigger.net/web-security" target="_blank" rel="noreferrer">PortSwigger Web Security Academy</a> labs.</p>
+          </details>
+          <details>
+            <summary>Capture the flag challenges</summary>
+            <p>I work with teammates to break challenges into smaller problems, test ideas, and use Python scripts for repetitive tasks.</p>
+          </details>
+          <details>
+            <summary>Hackathon prototypes</summary>
+            <p>My teammates and I turn a rough idea into a working prototype and present it before the deadline.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block" id="journey" aria-labelledby="journey-title">
+      <h2 id="journey-title">My journey</h2>
+      <div class="history">
+        <div id="experience">
+          <h3>Experience</h3>
+          <article>
+            <span>Aug 2025 – Nov 2025</span>
+            <h4>Administrative Assistant</h4>
+            <strong>NepaCart Logistics · Kathmandu</strong>
+            <p>I maintained shipment records, prepared reports, and coordinated scheduling and delivery queries.</p>
+          </article>
+          <article>
+            <span>Apr 2023 – Oct 2023</span>
+            <h4>Administrative Assistant</h4>
+            <strong>Elites Logistics · Kathmandu</strong>
+            <p>I kept records up to date and helped clients and internal teams resolve scheduling and delivery questions.</p>
+          </article>
+        </div>
+        <div id="learning">
+          <h3>Education</h3>
+          <article>
+            <span>Expected 2027</span>
+            <h4>BSc (Hons) Ethical Hacking and Cyber Security</h4>
+            <p>Softwarica College of IT &amp; E-Commerce, Kathmandu</p>
+          </article>
+          <article>
+            <span>2022 – 2023</span>
+            <h4>Higher Secondary (+2)</h4>
+            <p>The Chandbagh School, Basbari · GPA 3.23</p>
+          </article>
+          <article>
+            <span>2021</span>
+            <h4>Secondary Education Examination (SEE)</h4>
+            <p>Anmol Jyoti School, Maligaun · GPA 3.55</p>
+          </article>
+        </div>
+      </div>
+      <details class="more" id="training">
+        <summary>Training &amp; coursework</summary>
+        <dl>
+          <dt>TryHackMe</dt><dd>CompTIA PenTest+ Path, Web Fundamentals, Cyber Security 101, Pre Security</dd>
+          <dt>TCM Security</dt><dd>Linux 100 and Programming 100 fundamentals</dd>
+          <dt>Game hacking development</dt><dd>Fundamentals of reverse engineering and memory manipulation</dd>
+          <dt>PortSwigger Academy</dt><dd>Ongoing self-directed web security labs</dd>
+        </dl>
+      </details>
+      <details class="more" id="personal">
+        <summary>Languages &amp; strengths</summary>
+        <dl>
+          <dt>Languages</dt><dd>Nepali (native), English (fluent)</dd>
+          <dt>Strengths</dt><dd>Problem solving, analytical thinking, teamwork, communication, time management, and attention to detail</dd>
+          <dt>Interests</dt><dd>Digital forensics, frontend development, penetration testing</dd>
+        </dl>
+      </details>
+    </section>
+
+    <section id="contact" class="block" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">Get in touch</h2>
+        <p>Have an internship opening or a project in mind? I’d love to hear from you.</p>
+        <div class="email-row">
+          <a id="email" href="mailto:aleeshbasnet@gmail.com">aleeshbasnet@gmail.com</a>
+          <button type="button" aria-label="Copy email address" title="Copy email address" id="copy"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+          <span role="status" id="copied"></span>
+        </div>
+        <div class="contacts">
+          <a href="tel:+9779840555188" id="phone">+977 9840555188</a>
+          <a href="https://github.com/aleesh0404" target="_blank" rel="noreferrer">GitHub <svg aria-hidden="true"><use href="#i-up-right"/></svg></a>
+          <a href="https://linkedin.com/in/alish-basnet-b03a762b6" target="_blank" rel="noreferrer">LinkedIn <svg aria-hidden="true"><use href="#i-up-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span><img src="assets/ghost.svg" alt="" width="24" height="24">© <span id="year">2026</span> Alish Basnet</span>
+    <span class="time">Kathmandu <time id="clock"></time></span>
+    <a href="#top">Back to top <svg aria-hidden="true"><use href="#i-up"/></svg></a>
+  </footer>
+  <dialog id="console" aria-label="Portfolio terminal"></dialog>
+</body>
+</html>

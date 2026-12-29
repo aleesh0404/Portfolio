@@ -1,0 +1,107 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+test.beforeEach(async ({page}) => {
+  await page.goto('./');
+  await page.evaluate(() => document.fonts.ready);
+});
+
+test('assets, section links and CV work under the Pages project path', async ({page, request}) => {
+  await expect(page.locator('h1')).toHaveText('Alish Basnet.');
+  const problems = await page.evaluate(async () => {
+    const errors = [];
+    for (const a of document.querySelectorAll('a[href^="#"],use')) {
+      if (!document.getElementById(a.getAttribute('href').slice(1))) errors.push(a.outerHTML);
+    }
+    for (const image of document.images) {
+      image.loading = 'eager';
+      await image.decode().catch(() => errors.push(image.src));
+    }
+    for (const font of document.fonts) if (font.status !== 'loaded') errors.push(font.family);
+    return errors;
+  });
+  expect(problems).toEqual([]);
+  const cv = await request.get(await page.locator('#cv').getAttribute('href'));
+  expect((await cv.body()).subarray(0,5).toString()).toBe('%PDF-');
+  const download = page.waitForEvent('download');
+  await page.locator('#cv').click();
+  expect((await download).suggestedFilename()).toBe('Alish-Basnet-CV.pdf');
+  expect((await request.get('package.json')).status()).toBe(404);
+});
+
+test('mobile navigation, details and quick commands', async ({page}) => {
+  for (const width of [320, 375, 390, 768, 900, 1024, 1440]) {
+    await page.setViewportSize({width, height: 840});
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+  await page.setViewportSize({width: 390, height: 800});
+  await page.locator('#toggle').click();
+  await page.locator('nav a[href="#journey"]').click();
+  await expect(page.locator('nav')).toBeHidden();
+  await expect(page).toHaveURL(/#journey$/);
+  await page.locator('#training summary').click();
+  await expect(page.locator('#training dl')).toBeVisible();
+  await page.locator('.launch').click();
+  await page.locator('#suggestions button').getByText('contact').click();
+  await expect(page.locator('#output a[href^="mailto"]')).toBeVisible();
+  await page.locator('#close').click();
+  await expect(page.locator('#dock #terminal')).toBeVisible();
+});
+
+test('keyboard, virtual files, input safety, history and shared terminal session', async ({page}) => {
+  const field = page.locator('#command');
+  const latest = page.locator('.entry').last();
+  const run = async line => { await field.fill(line); await field.press('Enter'); };
+  await page.keyboard.press('Control+k');
+  await expect(page.locator('dialog')).toBeVisible();
+  await expect(field).toBeFocused();
+  await run('ls');
+  await expect(latest).toContainText('skills.txt');
+  await field.fill('cat ski');
+  await field.press('Tab');
+  await expect(field).toHaveValue('cat skills.txt');
+  await field.press('Enter');
+  await expect(latest).toContainText('Python');
+  await run('cd projects');
+  await run('pwd');
+  await expect(latest).toContainText('/home/guest/projects');
+  await run('cat nexus.txt');
+  await expect(latest).toContainText('Scapy');
+  await field.press('ArrowUp');
+  await expect(field).toHaveValue('cat nexus.txt');
+  await field.press('ArrowDown');
+  await expect(field).toHaveValue('');
+  await run('cd ..');
+  await run('echo <img src=x>');
+  await expect(latest.locator('img')).toHaveCount(0);
+  await expect(latest.locator('p')).toHaveText('<img src=x>');
+  await run('cat missing.txt');
+  await expect(latest).toContainText('No such file');
+  await run('unknown');
+  await expect(latest).toContainText('command not found');
+  await run('all');
+  for (const value of ['Softwarica', 'Doctor Speed', 'Python', 'NepaCart', 'TryHackMe', 'Nepali', 'aleeshbasnet@gmail.com']) {
+    await expect(latest).toContainText(value);
+  }
+  await expect(latest.locator('a[download]')).toHaveAttribute('href','Alish-Basnet-CV.pdf');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#dock #terminal')).toBeVisible();
+  await expect(latest).toContainText('NepaCart');
+  await run('clear');
+  await expect(page.locator('.entry')).toHaveCount(0);
+  await run('history');
+  await expect(latest).toContainText('cat nexus.txt');
+});
+
+test('page and expanded terminal pass automated WCAG checks', async ({page}) => {
+  for (const expanded of [false, true]) {
+    if (expanded) {
+      await page.locator('.launch').click();
+      await page.locator('#command').fill('all');
+      await page.locator('#command').press('Enter');
+    }
+    const {violations} = await new AxeBuilder({page})
+      .withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+    expect(violations.map(v => [v.id, v.nodes.map(n => [n.target,n.failureSummary])])).toEqual([]);
+  }
+});

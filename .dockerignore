@@ -1,0 +1,8 @@
+*
+!assets/
+!assets/**
+!index.html
+!styles.css
+!script.js
+!terminal.js
+!Alish-Basnet-CV.pdf
