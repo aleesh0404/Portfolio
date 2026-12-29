@@ -40,10 +40,16 @@ test('original lime and charcoal palette is consistent across sections', async (
   await expect(page.locator('#screen b').first()).toHaveCSS('color', lime);
 });
 
-test('mobile navigation, details and quick commands', async ({page}) => {
+test('mobile navigation, details and terminal input', async ({page}) => {
   for (const width of [320, 375, 390, 768, 900, 1024, 1440]) {
     await page.setViewportSize({width, height: 840});
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await expect(page.locator('#dock + #contact')).toHaveCount(1);
+    const {width: contentWidth} = await page.locator('#projects').boundingBox();
+    for (const selector of ['#profile', '#terminal']) {
+      const box = await page.locator(selector).boundingBox();
+      expect(box.width).toBeCloseTo(contentWidth, 0);
+    }
   }
   await page.setViewportSize({width: 390, height: 800});
   await page.locator('#toggle').click();
@@ -53,9 +59,13 @@ test('mobile navigation, details and quick commands', async ({page}) => {
   await page.locator('#training summary').click();
   await expect(page.locator('#training dl')).toBeVisible();
   await page.locator('.launch').click();
-  await page.locator('#suggestions button').getByText('contact').click();
+  await page.locator('#help').click();
+  await expect(page.locator('#output')).toContainText('PORTFOLIO');
+  await page.fill('#command', 'contact');
+  await page.locator('#command').press('Enter');
   await expect(page.locator('#output a[href^="mailto"]')).toBeVisible();
-  await page.locator('#suggestions button').getByText('all', {exact: true}).click();
+  await page.fill('#command', 'all');
+  await page.locator('#command').press('Enter');
   await expect(page.locator('#command')).toBeInViewport({ ratio: 1 });
   await page.locator('#close').click();
   await expect(page.locator('#dock #terminal')).toBeVisible();

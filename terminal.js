@@ -131,7 +131,6 @@
         cwd = target;
         const shortName = cwd.replace(home, '~');
         path.textContent = ':' + shortName;
-        $('#terminal-title').textContent = 'guest@alish: ' + shortName;
         return '';
       }
       case 'date': return new Date().toLocaleString('en-GB', {
@@ -261,9 +260,7 @@
   viewport.addEventListener('click', event => {
     if (!event.target.closest('a') && !window.getSelection().toString()) input.focus({ preventScroll: true });
   });
-  $('#suggestions').addEventListener('click', event => {
-    if (event.target.tagName === 'BUTTON') execute(text(event.target));
-  });
+  $('#help').addEventListener('click', () => execute('help'));
 
   let opener;
   function expand() {

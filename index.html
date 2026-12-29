@@ -92,32 +92,6 @@
         </div>
         <a class="link" href="#projects">Explore my projects <svg aria-hidden="true"><use href="#i-up-right"/></svg></a>
       </div>
-      <div id="dock">
-        <section id="terminal" aria-label="Interactive portfolio terminal">
-          <div class="terminal-bar">
-            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span id="terminal-title">guest@alish: ~</span>
-            <button type="button" data-launch aria-label="Expand terminal" title="Expand terminal"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
-            <button type="button" id="close" aria-label="Close terminal" title="Close terminal (Esc)"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
-          </div>
-          <div id="screen" tabindex="0" role="region" aria-label="Terminal scrollback">
-            <div id="output" role="log" aria-label="Command output" aria-live="polite" aria-relevant="additions">
-              <div class="entry"><div><b>guest@alish</b><span class="path">:~</span>$ whoami</div>
-                <p>Alish Basnet · Cybersecurity &amp; IT Undergraduate</p>
-                <p>Type <em>help</em> for commands or <em>all</em> for my full profile.<br>Try <em>ls</em> to browse my files.</p>
-              </div>
-            </div>
-            <form id="command-form" autocomplete="off">
-              <label for="command"><b>guest@alish</b><span class="path" id="path">:~</span>$</label>
-              <input id="command" placeholder=" " type="text" aria-label="Terminal command" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="240" enterkeyhint="go">
-            </form>
-          </div>
-          <div id="suggestions" aria-label="Quick commands">
-            <button type="button">help</button><button type="button">skills</button><button type="button">projects</button><button type="button">contact</button><button type="button">all</button>
-          </div>
-          <noscript>JavaScript is required for terminal commands. You can read the full portfolio on this page.</noscript>
-        </section>
-      </div>
     </section>
     <section id="projects" class="wrap block" aria-labelledby="projects-title">
       <div class="heading">
@@ -241,6 +215,26 @@
         </dl>
       </details>
     </section>
+
+    <div id="dock" class="wrap block">
+      <section id="terminal" aria-label="Interactive portfolio terminal">
+        <div class="terminal-bar">
+          <h2><svg aria-hidden="true"><use href="#i-terminal"/></svg>Terminal</h2>
+          <button type="button" data-launch aria-label="Expand terminal" title="Expand terminal"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+          <button type="button" id="close" aria-label="Close terminal" title="Close terminal (Esc)"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <div id="screen" tabindex="0" role="region" aria-label="Terminal scrollback">
+          <div id="output" role="log" aria-label="Command output" aria-live="polite" aria-relevant="additions">
+            <p class="entry">Type <button id="help" type="button">help</button> for commands.</p>
+          </div>
+          <form id="command-form" autocomplete="off">
+            <label for="command"><b>guest@alish</b><span class="path" id="path">:~</span>$</label>
+            <input id="command" placeholder=" " type="text" aria-label="Terminal command" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="240" enterkeyhint="go">
+          </form>
+        </div>
+        <noscript>JavaScript is required for terminal commands. You can read the full portfolio on this page.</noscript>
+      </section>
+    </div>
 
     <section id="contact" class="block" aria-labelledby="contact-title">
       <div class="wrap">

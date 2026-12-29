@@ -98,22 +98,21 @@ h1 span {color:var(--lime)}
 .where svg {color:var(--lime);width:17px}
 
 /* Profile and command line */
-.about {display:grid;grid-template-columns:.87fr 1.13fr;gap:7%;align-items:start;padding-top:72px;border:0}
+.about {padding-top:72px;border:0}
 .bio h2 {margin:0 0 22px}
 .bio p+p {margin-top:14px}
 .link {width:fit-content;gap:7px;color:var(--lime);font-weight:600}
 .link svg,.contacts svg {width:18px;transition:transform .2s}
 .link:hover svg,.contacts a:hover svg,.project a:hover svg {transform:translate(2px,-2px)}
 .bio .link {margin-top:20px}
-#dock {min-width:0;min-height:336px}
-#terminal {display:flex;flex-direction:column;overflow:hidden;height:344px;background:var(--terminal);border:1px solid #354033;border-radius:15px;font:400 .87rem/1.75 var(--mono);color:var(--text);box-shadow:0 16px 60px #0003,0 0 65px #caff3606}
+#dock {--height:clamp(350px,48vh,520px);min-height:calc(var(--height) + 2 * var(--pad));--pad:clamp(46px,6vw,85px);padding-block:var(--pad)}
+#terminal {display:flex;flex-direction:column;overflow:hidden;width:100%;height:var(--height);background:var(--terminal);border:1px solid #354033;border-radius:15px;font:400 .96rem/1.75 var(--mono);color:var(--text);box-shadow:0 16px 60px #0003,0 0 65px #caff3606}
 #terminal:focus-within {border-color:#728942}
-.terminal-bar {display:grid;grid-template-columns:1fr auto 1fr;height:49px;align-items:center;padding:0 15px 0 20px;background:#171e16;border-bottom:1px solid var(--line);flex:none}
-.lights {display:flex;gap:7px}
-.lights i {width:11px;aspect-ratio:1;background:#fb7979;border-radius:100%}
-.lights i+i {background:#f5c362}
-.lights i:last-child {background:#a9dc4e}
-#terminal-title {font-size:.8rem;color:#bcc7b9}
+.terminal-bar {display:grid;grid-template-columns:1fr auto;height:56px;align-items:center;padding:0 15px 0 20px;background:#171e16;border-bottom:1px solid var(--line);flex:none}
+.terminal-bar h2 {margin:0;display:flex;gap:10px;align-items:center;font:600 1rem var(--mono);letter-spacing:0}
+.terminal-bar h2::before {content:none}
+.terminal-bar h2 svg,#help {color:var(--lime)}
+#help {text-decoration:underline;text-underline-offset:3px}
 .terminal-bar button {display:grid;place-items:center;width:34px;aspect-ratio:1;justify-self:end;color:var(--muted);border-radius:6px}
 .terminal-bar button:hover {color:white;background:#ffffff1a}
 #close,dialog .terminal-bar button[data-launch] {display:none}
@@ -125,7 +124,7 @@ dialog #close {display:grid}
 .entry p {margin-top:7px;color:#c6d0c1}
 .entry p+p {margin-top:14px}
 #screen b {color:var(--lime);font-weight:600}
-#screen em,.path {color:var(--bright);font-style:normal;font-weight:600}
+.path {color:var(--bright);font-style:normal;font-weight:600}
 #output a {text-decoration:underline;text-underline-offset:3px;color:var(--bright)}
 #screen .error {color:#ffb28c}
 #command-form {display:flex;align-items:center;gap:9px;position:sticky;bottom:0;background:var(--terminal);box-shadow:0 21px var(--terminal),0 -6px var(--terminal)}
@@ -134,10 +133,7 @@ dialog #close {display:grid}
 #command-form:has(input:placeholder-shown:not(:focus)) label::after {content:"";width:.56em;height:1.2em;background:var(--lime);position:absolute;top:50%;transform:translateY(-50%);margin-left:9px}
 #command:focus-visible {box-shadow:0 1px #788856}
 #command-form label {flex:none}
-#suggestions {display:flex;gap:8px;flex-wrap:wrap;padding:12px 21px 16px}
-#suggestions button {line-height:1.5;padding:4px 11px;color:var(--lime);font-size:.77rem;border:1px solid #35412d;border-radius:6px;background:#161e12}
-#suggestions button:hover {background:#233317;border-color:#79924b}
-#console {background:none;color:inherit;padding:0;border:0;width:min(880px,94vw);max-width:none;max-height:96dvh;overflow:visible}
+#console {background:none;color:inherit;padding:0;border:0;width:min(1320px,94vw);max-width:none;max-height:96dvh;overflow:visible}
 #console::backdrop {background:#030703cf;backdrop-filter:blur(7px)}
 #console #terminal {height:min(640px,82dvh);font-size:.95rem}
 #console #screen {overscroll-behavior:contain}
@@ -216,14 +212,11 @@ footer>span {gap:5px}
   kbd {display:none}
   .sky img {object-position:60% center}
   .sky::after {background:linear-gradient(90deg,#070908f2,#070908ea 34%,#070908aa 46%,transparent 68%),linear-gradient(0deg,#070908d9,transparent 15%)}
-  .about {gap:4%;grid-template-columns:1fr 1.15fr}
   .project {padding:20px}
   .cards {gap:16px}
   .toolbox {gap:4%}
   .history {gap:6%}
   #screen {padding:16px}
-  #suggestions {gap:6px;padding-inline:16px}
-  #suggestions button {padding-inline:8px}
 }
 
 @media (max-width:900px) {
@@ -242,9 +235,6 @@ footer>span {gap:5px}
   .intro {padding-block:56px}
   .role {font-size:.95rem}
   .summary {max-width:44vw}
-  .about {grid-template-columns:1fr;gap:34px}
-  #dock {min-height:320px}
-  #terminal {height:320px}
   .project p,.toolbox p {font-size:.91rem}
   .project {padding:16px}
   h3 {font-size:1.2rem}
@@ -308,13 +298,8 @@ footer>span {gap:5px}
   .about {padding-top:32px}
   .bio h2 {margin-bottom:16px}
   .terminal-bar {padding:0 10px 0 14px;height:43px}
-  .lights {gap:4px}
-  .lights i {width:8px}
-  #terminal-title {font-size:.7rem}
   #terminal,#console #terminal {font-size:.77rem}
   #command {font-size:16px}
-  #suggestions {gap:6px;padding:10px}
-  #suggestions button {padding:6px 7px;font-size:.68rem}
   #screen {padding:15px 12px}
   #console {width:96vw}
   .heading {gap:6px}
@@ -329,7 +314,6 @@ footer>span {gap:5px}
   h1 {font-size:12vw}
   .role {font-size:3.5vw}
   .heading {flex-wrap:wrap}
-  #suggestions button {padding-inline:5px}
   .nav-controls {gap:6px}
   .launch {padding:8px}
   .contacts {gap:15px}
