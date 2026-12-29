@@ -45,7 +45,7 @@ test('mobile navigation, personal skills and terminal input', async ({page}) => 
     await page.setViewportSize({width, height: 840});
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await expect(page.locator('#journey + #dock + #skills + #certificates + #contact')).toHaveCount(1);
-    expect((await page.locator('#terminal').boundingBox()).height).toBeGreaterThan(580);
+    expect((await page.locator('#terminal').boundingBox()).height).toBeCloseTo(840 * 0.72, 0);
     await expect(page.locator('#command-form b')).toHaveText('alish@alish');
     const {width: contentWidth} = await page.locator('#projects').boundingBox();
     for (const selector of ['#profile', '#terminal']) {
