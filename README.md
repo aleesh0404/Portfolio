@@ -33,7 +33,32 @@ npm start
 
 Open [the local preview](http://127.0.0.1:4173/Portfolio/). Run `npm run build` after editing source files to regenerate `dist/`. To use installed Chrome, set `PLAYWRIGHT_CHANNEL` to `chrome` before testing.
 
-For a local Nginx deployment, run `docker compose up --build -d` and open [port 8080](http://localhost:8080/).
+## Docker and Cloudflare Tunnel
+
+Use Docker Desktop in Linux container mode or Docker Engine 25+ with Compose 2.20.2+. From the repository root, start or update the site with the following commands.
+
+```sh
+docker compose up -d --build --wait portfolio
+docker compose ps
+```
+
+Open [the local site](http://127.0.0.1:8080/). Nginx serves only public files. The port is bound to loopback. A running Docker Desktop connector on this PC already uses `http://host.docker.internal:8080`. Keep that connector running and skip the optional profile below.
+
+### New host with a dedicated tunnel
+
+1. [Create a remotely managed Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/) and choose a public hostname. Configure its published application as HTTP with service URL `http://portfolio:80`. Compose resolves the service name on its private network.
+2. Create a local directory named `.secrets`. Save only the tunnel token in `.secrets/tunnel-token` as plain UTF-8 without a BOM. Keep this file private and readable by the connector. Git and the image build exclude it. Never paste the token into a commit or log.
+3. Run the following commands on the new host. Avoid running two connectors for the same tunnel with different origin settings.
+
+```sh
+docker compose --profile tunnel up -d --build --wait
+docker compose --profile tunnel ps
+docker compose logs --tail 20 cloudflared
+```
+
+Confirm the tunnel is healthy in Cloudflare and visit the HTTPS hostname. To stop this stack, use `docker compose --profile tunnel down`. Both services restart when Docker starts unless manually stopped. Keep the host running.
+
+GitHub Actions publishes to GitHub Pages. To update a separate Docker host, pull the latest main branch and repeat the appropriate Compose start command above.
 
 ## Publishing
 
